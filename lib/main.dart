@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:movies/core/DI/di.dart';
 import 'package:movies/core/resources/app_theme.dart';
 import 'package:movies/core/resources/routes_manager.dart';
 import 'package:movies/firebase_options.dart';
@@ -10,13 +11,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  configureDependencies();
 
   runApp(
     EasyLocalization(
-      supportedLocales:  [Locale('en'), Locale('ar')],
+      supportedLocales: const [Locale('en'), Locale('ar')],
       path: 'assets/translations',
-      fallbackLocale:  Locale('en'),
-      child: MyApp(),
+      fallbackLocale: const Locale('en'),
+      child: const MyApp(),
     ),
   );
 }
@@ -27,7 +29,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize:  Size(430, 932),
+      designSize: const Size(430, 932),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {

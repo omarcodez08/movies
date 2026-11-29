@@ -30,4 +30,7 @@ class AssetsManager {
   static const String Avatar9 = 'assets/images/Avatar 9.png';
   static const String forgotPass = 'assets/images/Forgot password-bro 1.png';
   static const String user = 'assets/icons/User-4.svg';
+  static const String Available_now = 'assets/images/Available Now.png';
+  static const String watch_now = 'assets/images/Watch Now.png';
+
 }
