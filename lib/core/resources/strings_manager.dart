@@ -23,4 +23,9 @@ class StringsManager {
   static const String deleteAccount = 'Delete Account';
   static const String updateData = 'Update Data';
   static const String exit = 'Exit';
+  static const String watch = 'Watch';
+  static const String screenShots = 'Screen Shots';
+  static const String cast = 'Cast';
+  static const String genres = 'Genres';
+  static const String movieDetails = 'Movie Details';
 }
