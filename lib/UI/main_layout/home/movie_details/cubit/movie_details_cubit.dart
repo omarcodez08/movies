@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies/UI/main_layout/home/movie_details/cubit/movie_details_state.dart';
 import 'package:movies/UI/main_layout/home/movie_details/movie_details_api.dart';
+import 'package:movies/core/remote/network/firestore_manager.dart';
 import 'package:movies/data/model/movie_model.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -19,19 +20,37 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
         ),
       );
 
-  void toggleBookmark() {
-    emit(state.copyWith(isBookmarked: !state.isBookmarked));
+  Future<void> toggleBookmark() async {
+    final movie = state.movie;
+    if (movie == null || movie.id <= 0) return;
+
+    final nextState = !state.isBookmarked;
+    emit(state.copyWith(isBookmarked: nextState));
+
+    if (nextState) {
+      await FirestoreManager.addToWatchlist(movie);
+    } else {
+      await FirestoreManager.removeFromWatchlist(movie.id);
+    }
   }
 
   Future<void> init(MovieModel? initialMovie) async {
     final movie = initialMovie ?? state.movie;
     final movieId = movie?.id ?? 0;
-    if (movieId <= 0) return;
-
+    if (movie == null || movieId <= 0) return;
     await Future.wait([
+      FirestoreManager.addToHistory(movie),
+      _checkWatchlistStatus(movieId),
       _loadFullDetails(movieId),
       _loadSimilarMovies(movieId),
     ]);
+  }
+
+  Future<void> _checkWatchlistStatus(int movieId) async {
+    final saved = await FirestoreManager.isInWatchlist(movieId);
+    if (!isClosed) {
+      emit(state.copyWith(isBookmarked: saved));
+    }
   }
 
   Future<String?> openMovieOnWebsite(MovieModel? movie) async {
@@ -80,12 +99,18 @@ class MovieDetailsCubit extends Cubit<MovieDetailsState> {
 
     final updated = await _api.fetchFullMovieDetails(movieId);
     if (updated != null) {
+      final mergedMovie = _api.mergeMovieData(state.movie, updated);
       emit(
         state.copyWith(
-          movie: _api.mergeMovieData(state.movie, updated),
+          movie: mergedMovie,
           isLoadingDetails: false,
         ),
       );
+
+      await FirestoreManager.addToHistory(mergedMovie);
+      if (state.isBookmarked) {
+        await FirestoreManager.addToWatchlist(mergedMovie);
+      }
     } else {
       emit(state.copyWith(isLoadingDetails: false));
     }

@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:movies/data/model/user_model.dart';
+import 'package:movies/data/model/movie_model.dart';
 
 class FirestoreManager {
   static UserModel? currentUser;
@@ -34,7 +35,89 @@ class FirestoreManager {
     currentUser = doc.data();
     return currentUser;
   }
+  static CollectionReference<MovieModel>? getWatchlistCollection() {
+    final String? uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return null;
 
+    return getUsersCollection()
+        .doc(uid)
+        .collection('watchlist')
+        .withConverter<MovieModel>(
+      fromFirestore: (snapshot, options) =>
+          MovieModel.fromJson(snapshot.data() ?? {}),
+      toFirestore: (movie, options) => {
+        ...movie.toJson(),
+        'addedAt': FieldValue.serverTimestamp(),
+      },
+    );
+  }
+
+  static Future<void> addToWatchlist(MovieModel movie) async {
+    final col = getWatchlistCollection();
+    if (col == null || movie.id <= 0) return;
+    await col.doc(movie.id.toString()).set(movie);
+  }
+
+  static Future<void> removeFromWatchlist(int movieId) async {
+    final col = getWatchlistCollection();
+    if (col == null || movieId <= 0) return;
+    await col.doc(movieId.toString()).delete();
+  }
+
+  static Future<bool> isInWatchlist(int movieId) async {
+    final col = getWatchlistCollection();
+    if (col == null || movieId <= 0) return false;
+    final doc = await col.doc(movieId.toString()).get();
+    return doc.exists;
+  }
+
+  static Stream<List<MovieModel>> getWatchlistStream() async* {
+    final col = getWatchlistCollection();
+    if (col == null) {
+      yield const [];
+      return;
+    }
+
+    yield* col
+        .orderBy('addedAt', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs.map((doc) => doc.data()).toList());
+  }
+  static CollectionReference<MovieModel>? getHistoryCollection() {
+    final String? uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return null;
+
+    return getUsersCollection()
+        .doc(uid)
+        .collection('history')
+        .withConverter<MovieModel>(
+      fromFirestore: (snapshot, options) =>
+          MovieModel.fromJson(snapshot.data() ?? {}),
+      toFirestore: (movie, options) => {
+        ...movie.toJson(),
+        'watchedAt': FieldValue.serverTimestamp(),
+      },
+    );
+  }
+
+  static Future<void> addToHistory(MovieModel movie) async {
+    final col = getHistoryCollection();
+    if (col == null || movie.id <= 0) return;
+    await col.doc(movie.id.toString()).set(movie);
+  }
+
+  static Stream<List<MovieModel>> getHistoryStream() async* {
+    final col = getHistoryCollection();
+    if (col == null) {
+      yield const [];
+      return;
+    }
+
+    yield* col
+        .orderBy('watchedAt', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs.map((doc) => doc.data()).toList());
+  }
   static Future<UserModel?> signInWithGoogle() async {
     try {
       debugPrint('GoogleSignIn: initializing...');
