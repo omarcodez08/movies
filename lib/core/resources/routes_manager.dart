@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:movies/UI/splash/splash_screen.dart';
 import 'package:movies/UI/authentication/forget_pass/forget_password_screen.dart';
 import 'package:movies/UI/authentication/login/login_screen.dart';
 import 'package:movies/UI/authentication/register/register_screen.dart';
@@ -24,16 +26,16 @@ class RoutesManager {
   static const String editProfileRoute = '/edit_profile';
 
   static Map<String, WidgetBuilder> routes = {
-    // splashRoute: (context) =>  SplashScreen(),
-    onboardingRoute: (context) =>  OnBoardingScreen(),
-    loginRoute: (context) =>  LoginScreen(),
-    registerRoute: (context) =>  RegisterScreen(),
-    forgetPasswordRoute: (context) =>  ForgetPasswordScreen(),
-    mainLayoutRoute: (context) =>  MainLayoutScreen(),
-    homeRoute: (context) =>  HomeTab(),
-    browseRoute: (context) =>  BrowseTab(),
-    searchRoute: (context) =>  SearchTab(),
-    profileRoute: (context) =>  ProfileTab(),
-    editProfileRoute: (context) =>  EditProfileScreen(),
+    splashRoute: (context) => const SplashScreen(),
+    onboardingRoute: (context) => OnBoardingScreen(),
+    loginRoute: (context) => LoginScreen(),
+    registerRoute: (context) => RegisterScreen(),
+    forgetPasswordRoute: (context) => ForgetPasswordScreen(),
+    mainLayoutRoute: (context) => MainLayoutScreen(),
+    homeRoute: (context) => HomeTab(),
+    browseRoute: (context) => BrowseTab(),
+    searchRoute: (context) => SearchTab(),
+    profileRoute: (context) => ProfileTab(),
+    editProfileRoute: (context) => EditProfileScreen(),
   };
 }
