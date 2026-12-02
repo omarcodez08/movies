@@ -6,13 +6,16 @@ import 'package:movies/core/DI/di.dart';
 import 'package:movies/core/resources/app_theme.dart';
 import 'package:movies/core/resources/routes_manager.dart';
 import 'package:movies/firebase_options.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 Future<void> main() async {
+  final WidgetsBinding widgetsBinding =
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   configureDependencies();
-
+  FlutterNativeSplash.remove();
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],
