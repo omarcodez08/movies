@@ -27,8 +27,8 @@ class MovieDetails extends StatelessWidget {
     this.onPlayTap,
   });
 
-  void _navigateBackToHome(BuildContext context) {
-    Navigator.of(context).popUntil((route) => route.isFirst);
+  void _navigateBack(BuildContext context) {
+    Navigator.of(context).pop();
   }
 
   Future<void> _handleWatchTap(
@@ -133,11 +133,12 @@ class MovieDetails extends StatelessWidget {
                     yearText: yearText,
                     heroUrl: heroUrl,
                     isBookmarked: state.isBookmarked,
-                    onBackTap: () => _navigateBackToHome(context),
+                    onBackTap: () => _navigateBack(context),
                     onBookmarkTap: () {
                       context.read<MovieDetailsCubit>().toggleBookmark();
                     },
-                    onPlayTap: onPlayTap ?? () => _handleWatchTap(context, currentMovie),
+                    onPlayTap:
+                    onPlayTap ?? () => _handleWatchTap(context, currentMovie),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -146,7 +147,8 @@ class MovieDetails extends StatelessWidget {
                       children: [
                         MovieDetailsActionsStats(
                           movie: currentMovie,
-                          onWatchTap: () => _handleWatchTap(context, currentMovie),
+                          onWatchTap: () =>
+                              _handleWatchTap(context, currentMovie),
                         ),
                         if (state.isLoadingDetails &&
                             screenshots.isEmpty &&
@@ -188,8 +190,7 @@ class MovieDetails extends StatelessWidget {
                           Text(
                             summaryText,
                             style: TextStyle(
-                              color:
-                              ColorsManager.white.withValues(alpha: 0.88),
+                              color: ColorsManager.white.withValues(alpha: 0.88),
                               fontSize: 16.sp,
                               fontWeight: FontWeight.w400,
                               height: 1.45,
