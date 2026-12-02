@@ -1,4 +1,17 @@
 # movies
+DEMO:
+
+https://github.com/user-attachments/assets/51e1f73b-c3d5-426e-8fd3-fda9f0de258e
+
+
+
+
+
+
+
+
+
+
 
 A new Flutter project.
 
@@ -15,3 +28,5 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+
