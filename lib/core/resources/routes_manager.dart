@@ -11,7 +11,6 @@ import 'package:movies/UI/main_layout/search/search_tab.dart';
 import 'package:movies/UI/on_boarding/screen/on_boarding.dart';
 
 class RoutesManager {
-  static const String splashRoute = '/';
   static const String onboardingRoute = '/onboarding';
   static const String loginRoute = '/login';
   static const String registerRoute = '/register';
@@ -24,7 +23,6 @@ class RoutesManager {
   static const String editProfileRoute = '/edit_profile';
 
   static Map<String, WidgetBuilder> routes = {
-    // splashRoute: (context) =>  SplashScreen(),
     onboardingRoute: (context) =>  OnBoardingScreen(),
     loginRoute: (context) =>  LoginScreen(),
     registerRoute: (context) =>  RegisterScreen(),
