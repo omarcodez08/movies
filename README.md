@@ -1,7 +1,10 @@
 # movies
 DEMO:
 
-https://github.com/user-attachments/assets/51e1f73b-c3d5-426e-8fd3-fda9f0de258e
+
+
+https://github.com/user-attachments/assets/bf53f79f-88d2-4f3c-ad1d-6eb14a0710b8
+
 
 
 
